@@ -7,6 +7,7 @@ index.html            tampilan website + admin panel
 config.js             isi API_URL (URL Google Apps Script)
 logo.png              logo header
 apps-script/Code.gs   kode backend untuk Google Apps Script
+video/                tempat file video header (opsional)
 .nojekyll, robots.txt
 ```
 
@@ -57,10 +58,13 @@ Data customer masuk ke tab **Customer**, dan permintaan test drive ke tab **Test
 
 ## Fitur admin
 - **Harga, Promo & Galeri**: atur harga OTR Jogja, diskon, promo, dan foto. Tombol **+ Tambah unit baru** untuk menambah unit, **Hapus unit** untuk menghapus, dan "Edit nama, kategori, spesifikasi & fitur" untuk mengubah detail unit. Klik **Simpan semua** setelah selesai.
-- **Slide Video**: slider video di bagian atas halaman. Tempel link YouTube (atau file .mp4), lalu atur detik mulai dan durasi (10–15 detik). Video selalu diputar tanpa suara. Slide bisa ditambah, dihapus, diurutkan, dan dinonaktifkan.
+- **Header Video**: atur slider video di bagian atas halaman. Setiap slide punya:
+  - **Sumber video**, ada tiga pilihan: tempel link YouTube; klik **Upload video** (MP4/WEBM, maks 25 MB, disimpan di Google Drive, hanya tersedia dalam mode online); atau taruh file di folder `video/` repository GitHub, lalu isi `video/nama-file.mp4`. **Cara ketiga paling stabil.**
+  - **Timeline**: klik **Buka pratinjau & timeline**, putar atau geser video, lalu klik **Jadikan titik mulai** dan **Jadikan titik selesai**. Waktu juga bisa diketik manual dalam format menit:detik. Klik **Putar cuplikan** untuk mengecek hasilnya. Durasi disarankan 10–15 detik, dan video selalu diputar tanpa suara.
+  - **Teks**: label kecil, judul, deskripsi, unit terkait (untuk tombol Detail dan Test Drive), dan gambar yang tampil sebelum video siap.
 - **Handover**: galeri serah terima unit, tampil di menu **Handover**. Upload foto, isi nama customer, unit, tanggal, dan keterangan. Pastikan customer sudah setuju fotonya ditampilkan di website.
 
-> **Sudah memasang Code.gs versi sebelumnya?** Ganti isinya dengan `apps-script/Code.gs` yang baru, lalu pilih **Terapkan › Kelola deployment › Edit › Versi baru › Terapkan**. Tanpa langkah ini, Slide Video dan Handover tidak bisa disimpan.
+> **Sudah memasang Code.gs versi sebelumnya?** Ganti isinya dengan `apps-script/Code.gs` yang baru, lalu pilih **Terapkan › Kelola deployment › Edit › Versi baru › Terapkan**. Tanpa langkah ini, Header Video, upload video, dan Handover tidak bisa disimpan.
 
 ## Domain sendiri (opsional)
 Buka **Settings › Pages › Custom domain**, isi misalnya `hyundaijogja.com`, lalu atur DNS di penyedia domain sesuai petunjuk GitHub.

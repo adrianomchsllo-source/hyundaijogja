@@ -106,11 +106,13 @@ var ACTIONS = {
   } },
 
   upload: { admin: true, run: function (b) {
-    var m = /^data:(image\/(jpeg|png|webp));base64,(.+)$/.exec(b.dataUrl || '');
-    if (!m) return { error: 'Format gambar tidak didukung' };
-    var blob = Utilities.newBlob(Utilities.base64Decode(m[3]), m[1], 'hj-' + Date.now() + '.' + (m[2] === 'jpeg' ? 'jpg' : m[2]));
+    var m = /^data:((image|video)\/(jpeg|png|webp|mp4|webm));base64,(.+)$/.exec(b.dataUrl || '');
+    if (!m) return { error: 'Format file tidak didukung (gunakan JPG/PNG/WEBP atau MP4/WEBM)' };
+    var ext = m[3] === 'jpeg' ? 'jpg' : m[3];
+    var blob = Utilities.newBlob(Utilities.base64Decode(m[4]), m[1], 'hj-' + Date.now() + '.' + ext);
     var file = folder().createFile(blob);
     file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+    if (m[2] === 'video') return { url: 'https://drive.usercontent.google.com/download?id=' + file.getId() + '&export=download' };
     return { url: 'https://lh3.googleusercontent.com/d/' + file.getId() };
   } },
 

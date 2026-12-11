@@ -1,0 +1,2 @@
+Taruh file video header (.mp4) di folder ini, lalu di Admin > Header Video isi sumber video dengan: video/nama-file.mp4
+Ukuran disarankan di bawah 15 MB.
