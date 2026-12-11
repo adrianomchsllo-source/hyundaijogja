@@ -55,6 +55,13 @@ Data customer masuk ke tab **Customer**, dan permintaan test drive ke tab **Test
 
 > **Jika kode `Code.gs` diubah nanti**, pilih **Terapkan › Kelola deployment › Edit (ikon pensil) › Versi: Versi baru › Terapkan**. Dengan cara ini URL tidak berubah.
 
+## Fitur admin
+- **Harga, Promo & Galeri**: atur harga OTR Jogja, diskon, promo, dan foto. Tombol **+ Tambah unit baru** untuk menambah unit, **Hapus unit** untuk menghapus, dan "Edit nama, kategori, spesifikasi & fitur" untuk mengubah detail unit. Klik **Simpan semua** setelah selesai.
+- **Slide Video**: slider video di bagian atas halaman. Tempel link YouTube (atau file .mp4), lalu atur detik mulai dan durasi (10–15 detik). Video selalu diputar tanpa suara. Slide bisa ditambah, dihapus, diurutkan, dan dinonaktifkan.
+- **Handover**: galeri serah terima unit, tampil di menu **Handover**. Upload foto, isi nama customer, unit, tanggal, dan keterangan. Pastikan customer sudah setuju fotonya ditampilkan di website.
+
+> **Sudah memasang Code.gs versi sebelumnya?** Ganti isinya dengan `apps-script/Code.gs` yang baru, lalu pilih **Terapkan › Kelola deployment › Edit › Versi baru › Terapkan**. Tanpa langkah ini, Slide Video dan Handover tidak bisa disimpan.
+
 ## Domain sendiri (opsional)
 Buka **Settings › Pages › Custom domain**, isi misalnya `hyundaijogja.com`, lalu atur DNS di penyedia domain sesuai petunjuk GitHub.
 

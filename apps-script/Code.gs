@@ -39,7 +39,7 @@ function doPost(e) {
 var ACTIONS = {
   data: { run: function () {
     var units = getJson('units');
-    return { units: units ? units.map(stripPrice) : null, news: getJson('news'), settings: getJson('settings') };
+    return { units: units ? units.map(stripPrice) : null, news: getJson('news'), slides: getJson('slides'), handover: getJson('handover'), settings: getJson('settings') };
   } },
 
   prices: { run: function (b) {
@@ -89,11 +89,11 @@ var ACTIONS = {
   admin_all: { admin: true, run: function () {
     var leads = values(sheet('Customer', LEAD_HEAD)).map(function (r) { return { createdAt: iso(r[0]), id: r[1], name: r[2], email: r[3], whatsapp: String(r[4]), social: r[5], interest: r[6] }; }).reverse();
     var tds = values(sheet('TestDrive', TD_HEAD)).map(function (r) { return { createdAt: iso(r[0]), id: r[1], date: dateStr(r[2]), time: String(r[3]), unit: r[4], name: r[5], phone: String(r[6]), email: r[7], address: r[8], city: r[9], location: r[10], note: r[11], sim: r[12] === 'Ya', status: r[13] }; }).reverse();
-    return { leads: leads, testdrives: tds, units: getJson('units'), news: getJson('news'), settings: getJson('settings') };
+    return { leads: leads, testdrives: tds, units: getJson('units'), news: getJson('news'), slides: getJson('slides'), handover: getJson('handover'), settings: getJson('settings') };
   } },
 
   save: { admin: true, run: function (b) {
-    if (['units', 'news', 'settings'].indexOf(b.key) < 0) return { error: 'Kunci tidak valid' };
+    if (['units', 'news', 'settings', 'slides', 'handover'].indexOf(b.key) < 0) return { error: 'Kunci tidak valid' };
     withLock(function () { setJson(b.key, b.value); });
     return { ok: true };
   } },
